@@ -1,4 +1,4 @@
-// ===== Mobile menu =====
+
 const navToggle = document.getElementById("navToggle");
 const navLinks = document.getElementById("navLinks");
 
@@ -14,7 +14,6 @@ navLinks.querySelectorAll("a").forEach((link) =>
   })
 );
 
-// ===== Typing effect (edit the roles to match you) =====
 const roles = ["first-year student", "C# learner", "web design beginner", "future developer"];
 const typedEl = document.getElementById("typed");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -46,7 +45,6 @@ if (reduceMotion) {
   type();
 }
 
-// ===== Avatar fallback (shows initials if the photo is missing) =====
 const avatar = document.getElementById("avatar");
 const avatarFallback = document.getElementById("avatarFallback");
 
@@ -57,7 +55,6 @@ function showFallback() {
 avatar.addEventListener("error", showFallback);
 if (avatar.complete && avatar.naturalWidth === 0) showFallback();
 
-// ===== Highlight current section in the nav =====
 const sections = document.querySelectorAll("main section[id]");
 const navAnchors = document.querySelectorAll(".nav-links a");
 
@@ -75,7 +72,6 @@ const sectionObserver = new IntersectionObserver(
 );
 sections.forEach((s) => sectionObserver.observe(s));
 
-// ===== Animate skill bars when they scroll into view =====
 const skillObserver = new IntersectionObserver(
   (entries, obs) => {
     entries.forEach((entry) => {
@@ -90,7 +86,6 @@ const skillObserver = new IntersectionObserver(
 );
 document.querySelectorAll(".skill").forEach((s) => skillObserver.observe(s));
 
-// ===== Contact form validation =====
 const form = document.getElementById("contactForm");
 const statusEl = document.getElementById("formStatus");
 
@@ -118,8 +113,6 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  // Opens the visitor's email app with the message filled in.
-  // Replace the address below with your own email.
   const subject = encodeURIComponent("Message from " + name);
   const body = encodeURIComponent(message + "\n\nFrom: " + name + " (" + email + ")");
   window.location.href = "mailto:your.email@example.com?subject=" + subject + "&body=" + body;
@@ -128,5 +121,4 @@ form.addEventListener("submit", (event) => {
   form.reset();
 });
 
-// ===== Footer year =====
 document.getElementById("year").textContent = new Date().getFullYear();
